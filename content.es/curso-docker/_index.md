@@ -333,7 +333,8 @@ Ya sabes lo básico. A partir de aquí, los apuntes profundizan en cada parte:
 
 - **Cómo funciona un contenedor por dentro** → [UD01](/ud01-virtualizacion-ligera/)
 - **Imágenes optimizadas, registros privados y Compose a fondo** → [UD02](/ud02-motores-contenedores/)
-- **Orquestar muchos contenedores en varias máquinas con Kubernetes** → [UD03](/ud03-kubernetes/)
+- **Dar tus primeros pasos con Kubernetes, sin instalar nada** → [Curso exprés de Kubernetes](/curso-kubernetes/)
+- **Orquestar muchos contenedores en varias máquinas con Kubernetes, a fondo** → [UD03](/ud03-kubernetes/)
 - **El proyecto del curso, paso a paso** → [MiTienda](/guia/proyecto-mitienda/)
 
 ## Vídeos para acompañar este curso

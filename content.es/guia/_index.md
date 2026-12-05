@@ -6,7 +6,7 @@ bookCollapseSection: false
 
 # Guía del curso
 
-¿Empiezas de cero? Haz primero el **[Curso exprés de Docker](/curso-docker/)**, un recorrido práctico de unas pocas horas que te prepara para el resto del módulo.
+¿Empiezas de cero? Haz primero el **[Curso exprés de Docker](/curso-docker/)** y, a continuación, el **[Curso exprés de Kubernetes](/curso-kubernetes/)**: dos recorridos prácticos y cortos que te preparan para el resto del módulo.
 
 Esta sección reúne lo que necesitas **antes** de empezar las unidades y que consultarás durante todo el curso:
 
