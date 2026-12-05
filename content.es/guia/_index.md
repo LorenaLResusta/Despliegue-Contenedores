@@ -6,6 +6,8 @@ bookCollapseSection: false
 
 # Guía del curso
 
+¿Empiezas de cero? Haz primero el **[Curso exprés de Docker](/curso-docker/)**, un recorrido práctico de unas pocas horas que te prepara para el resto del módulo.
+
 Esta sección reúne lo que necesitas **antes** de empezar las unidades y que consultarás durante todo el curso:
 
 - [Resultados de aprendizaje y criterios de evaluación](/guia/ra-ce/): qué tienes que saber hacer al terminar y en qué unidad se trabaja cada criterio.

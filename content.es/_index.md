@@ -59,8 +59,9 @@ Cada unidad tiene una página de **teoría** (conceptos, diagramas, ejemplos y a
 
 ## Empieza aquí: aprender desde cero
 
-¿No habías tocado nunca un contenedor? Empieza por estos recursos y vuelve a ellos siempre que una unidad se te atasque. Cada unidad tiene además, al final de su teoría, sus propios vídeos y prácticas guiadas.
+¿No habías tocado nunca un contenedor? Haz primero el **[Curso exprés de Docker](/curso-docker/)**: en poco más de una hora, y sin instalar nada, pasas de cero a levantar una aplicación de varios servicios. Después, vuelve a estos recursos siempre que una unidad se te atasque. Cada unidad tiene además, al final de su teoría, sus propios vídeos y prácticas guiadas.
 
+{{< recurso tipo="Curso" titulo="Curso exprés de Docker (en estos apuntes)" autor="Empieza por aquí · 6 lecciones prácticas" url="/curso-docker/" desc="Primer contenedor, imágenes, puertos, volúmenes, tu primera imagen y Docker Compose, paso a paso." >}}
 {{< recurso tipo="Vídeo" titulo="Curso de Docker completo, en español" autor="Pelado Nerd · YouTube" url="https://www.youtube.com/results?search_query=pelado+nerd+curso+docker+completo" desc="El punto de partida más recomendado: de la primera imagen a Docker Compose, explicado con calma." >}}
 {{< recurso tipo="Interactivo" titulo="Play with Docker: contenedores en el navegador" autor="Docker · labs.play-with-docker.com" url="https://labs.play-with-docker.com/" desc="Un laboratorio gratuito para practicar sin instalar nada en tu equipo." >}}
 {{< recurso tipo="Interactivo" titulo="Killercoda: clústeres de Kubernetes de prueba" autor="killercoda.com" url="https://killercoda.com/" desc="Clústeres reales y temporales para practicar kubectl paso a paso." >}}
