@@ -27,7 +27,7 @@ Apuntes y prácticas del curso **Despliegue de plataformas de ejecución de cont
 ```mermaid
 flowchart LR
     A[Cómo funciona<br/>un contenedor<br/>UD01] --> B[Motores, imágenes<br/>y Compose<br/>UD02]
-    B --> C[Orquproducto con<br/>Kubernetes<br/>UD03]
+    B --> C[Orquestación con<br/>Kubernetes<br/>UD03]
     C --> D[Redes y<br/>almacenamiento<br/>UD04]
     D --> E[Seguridad,<br/>monitorización y HA<br/>UD05]
 ```
@@ -39,7 +39,7 @@ Cada unidad tiene una página de **teoría** (conceptos, diagramas, ejemplos y a
 <div class="sad-cards">
   <div class="sad-card"><span class="sad-card-ra">RA1 · 15 h</span><h3>UD01 · Introducción y virtualización ligera</h3><p>Hipervisores frente a contenedores, namespaces, cgroups, sistemas de archivos en capas y estándares OCI.</p><div class="sad-card-links"><a href="ud01-virtualizacion-ligera/ud01-teoria/">Teoría</a> · <a href="ud01-virtualizacion-ligera/ud01-practicas/">Prácticas</a></div></div>
   <div class="sad-card"><span class="sad-card-ra">RA2 · RA3 · 25 h</span><h3>UD02 · Motores de contenedores</h3><p>Docker Engine, Podman y containerd; ciclo de vida, Dockerfile, multi-stage, registros y Docker Compose.</p><div class="sad-card-links"><a href="ud02-motores-contenedores/ud02-teoria/">Teoría</a> · <a href="ud02-motores-contenedores/ud02-practicas/">Prácticas</a></div></div>
-  <div class="sad-card"><span class="sad-card-ra">RA4 · 35 h</span><h3>UD03 · Orquproducto con Kubernetes</h3><p>Arquitectura del clúster, kind y kubeadm, Pods, Deployments, StatefulSets, actualizaciones, escalado y Helm.</p><div class="sad-card-links"><a href="ud03-kubernetes/ud03-teoria/">Teoría</a> · <a href="ud03-kubernetes/ud03-practicas/">Prácticas</a></div></div>
+  <div class="sad-card"><span class="sad-card-ra">RA4 · 35 h</span><h3>UD03 · Orquestación con Kubernetes</h3><p>Arquitectura del clúster, kind y kubeadm, Pods, Deployments, StatefulSets, actualizaciones, escalado y Helm.</p><div class="sad-card-links"><a href="ud03-kubernetes/ud03-teoria/">Teoría</a> · <a href="ud03-kubernetes/ud03-practicas/">Prácticas</a></div></div>
   <div class="sad-card"><span class="sad-card-ra">RA5 · 20 h</span><h3>UD04 · Redes y almacenamiento</h3><p>Redes de Docker, CNI, Services, Ingress y Gateway API, volúmenes, PV, PVC y StorageClasses.</p><div class="sad-card-links"><a href="ud04-redes-almacenamiento/ud04-teoria/">Teoría</a> · <a href="ud04-redes-almacenamiento/ud04-practicas/">Prácticas</a></div></div>
   <div class="sad-card"><span class="sad-card-ra">RA6 · 25 h</span><h3>UD05 · Seguridad, monitorización y buenas prácticas</h3><p>Contenedores sin privilegios, escaneo de imágenes, RBAC, políticas de red, Prometheus, Grafana, logs y práctica final en HA.</p><div class="sad-card-links"><a href="ud05-seguridad-monitorizacion/ud05-teoria/">Teoría</a> · <a href="ud05-seguridad-monitorizacion/ud05-practicas/">Prácticas</a></div></div>
 </div>
@@ -50,7 +50,7 @@ Cada unidad tiene una página de **teoría** (conceptos, diagramas, ejemplos y a
 |---|:-:|:-:|:-:|:-:|:-:|:-:|--:|
 | UD01 Introducción y virtualización ligera | ● | ○ | | | | ○ | 15 |
 | UD02 Motores de contenedores | | ● | ● | | ○ | | 25 |
-| UD03 Orquproducto con Kubernetes | | | | ● | ○ | | 35 |
+| UD03 Orquestación con Kubernetes | | | | ● | ○ | | 35 |
 | UD04 Redes y almacenamiento | | | ○ | ○ | ● | | 20 |
 | UD05 Seguridad, monitorización y buenas prácticas | | | | ○ | | ● | 25 |
 | **Total** | | | | | | | **120** |
