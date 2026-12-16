@@ -1,0 +1,84 @@
+{
+ "paginas": {
+  "ud01-virtualizacion-ligera/ud01-teoria.md": [
+   {
+    "tipo": "sabias",
+    "titulo": "Los contenedores son anteriores a Docker",
+    "texto": "FreeBSD tenía jails en 2000, Solaris sus Zones en 2004 y Linux LXC en 2008. Docker (2013) no inventó los contenedores: los hizo fáciles de usar.",
+    "fuente": "Wikipedia · LXC",
+    "url": "https://es.wikipedia.org/wiki/LXC"
+   },
+   {
+    "tipo": "caso",
+    "titulo": "Máquinas virtuales que arrancan en milisegundos",
+    "texto": "AWS creó Firecracker (2018) para su servicio Lambda: microVM que arrancan en unos 125 ms y combinan el aislamiento de una máquina virtual con la ligereza de un contenedor.",
+    "fuente": "Firecracker",
+    "url": "https://firecracker-microvm.github.io/"
+   }
+  ],
+  "ud02-motores-contenedores/ud02-teoria.md": [
+   {
+    "tipo": "sabias",
+    "titulo": "Un estándar para todos",
+    "texto": "En 2015 Docker, CoreOS, Google y otras empresas crearon la Open Container Initiative (OCI) para estandarizar el formato de las imágenes y del runtime. Por eso una imagen creada con Docker funciona en Podman o containerd.",
+    "fuente": "Open Container Initiative · About",
+    "url": "https://opencontainers.org/about/overview/"
+   },
+   {
+    "tipo": "caso",
+    "titulo": "«Don't panic»: Kubernetes deja Docker",
+    "texto": "En 2020 Kubernetes anunció que retiraría dockershim, y en la versión 1.24 (2022) dejó de usar Docker como runtime. Las imágenes siguieron funcionando igual gracias a OCI, pero muchos administradores tuvieron que cambiar a containerd o CRI-O.",
+    "fuente": "Kubernetes Blog · Don't panic: Kubernetes and Docker",
+    "url": "https://kubernetes.io/blog/2020/12/02/dont-panic-kubernetes-and-docker/"
+   }
+  ],
+  "ud03-kubernetes/ud03-teoria.md": [
+   {
+    "tipo": "sabias",
+    "titulo": "Kubernetes se regaló",
+    "texto": "Google publicó Kubernetes como código abierto en 2014 y, al sacar la versión 1.0 en 2015, lo donó a la recién creada Cloud Native Computing Foundation (CNCF).",
+    "fuente": "Wikipedia · Kubernetes",
+    "url": "https://es.wikipedia.org/wiki/Kubernetes"
+   },
+   {
+    "tipo": "caso",
+    "titulo": "Spotify se pasa a Kubernetes",
+    "texto": "Spotify tenía su propio orquestador, Helios. Entre 2018 y 2019 migró a Kubernetes y, según cuenta, mejoró el aprovechamiento de las máquinas y redujo el tiempo de crear un servicio nuevo de horas a minutos.",
+    "fuente": "Kubernetes · Case study Spotify",
+    "url": "https://kubernetes.io/case-studies/spotify/"
+   }
+  ],
+  "ud04-redes-almacenamiento/ud04-teoria.md": [
+   {
+    "tipo": "sabias",
+    "titulo": "Ceph empezó en una tesis",
+    "texto": "Ceph, el almacenamiento distribuido más usado con Kubernetes (por ejemplo con Rook), nació de la tesis doctoral de Sage Weil en la Universidad de California en Santa Cruz (2007).",
+    "fuente": "Wikipedia · Ceph",
+    "url": "https://es.wikipedia.org/wiki/Ceph"
+   },
+   {
+    "tipo": "caso",
+    "titulo": "El lunes que Slack no arrancó",
+    "texto": "El 4 de enero de 2021, primer día laborable del año, Slack se cayó: el pico de tráfico saturó los Transit Gateway de AWS que conectaban sus redes y el autoescalado no pudo reaccionar a tiempo.",
+    "fuente": "Slack Engineering · Slack's outage on January 4th 2021",
+    "url": "https://slack.engineering/slacks-outage-on-january-4th-2021/"
+   }
+  ],
+  "ud05-seguridad-monitorizacion/ud05-teoria.md": [
+   {
+    "tipo": "sabias",
+    "titulo": "Prometheus salió de SoundCloud",
+    "texto": "Prometheus lo crearon ingenieros de SoundCloud en 2012, inspirados en Borgmon, el sistema de monitorización de Google. Fue el segundo proyecto en graduarse en la CNCF, después de Kubernetes.",
+    "fuente": "Prometheus · Overview",
+    "url": "https://prometheus.io/docs/introduction/overview/"
+   },
+   {
+    "tipo": "caso",
+    "titulo": "Log4Shell",
+    "texto": "En diciembre de 2021 apareció Log4Shell (CVE-2021-44228), un fallo en la biblioteca de logs de Java Log4j que permitía ejecutar código con solo escribir un texto. Escanear las imágenes de contenedor permitió saber en horas qué servicios eran vulnerables.",
+    "fuente": "Wikipedia · Log4Shell",
+    "url": "https://es.wikipedia.org/wiki/Log4Shell"
+   }
+  ]
+ }
+}
