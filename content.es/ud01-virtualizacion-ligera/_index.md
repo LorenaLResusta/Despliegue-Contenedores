@@ -13,5 +13,6 @@ Antes de instalar Docker o Kubernetes conviene saber **qué es realmente un cont
 |---|---|
 | [Teoría](/ud01-virtualizacion-ligera/ud01-teoria/) | Tipos de virtualización, historia, namespaces, cgroups v2, capacidades, OverlayFS, estándares OCI y arquitectura de un motor (5 h) |
 | [Prácticas](/ud01-virtualizacion-ligera/ud01-practicas/) | Seis prácticas (VM frente a contenedor, `unshare`, cgroups, OverlayFS, contenedor artesanal e informe) y la tarea del proyecto (10 h) |
+| [Juego](/ud01-virtualizacion-ligera/ud01-juego/) | Quiz, parejas y caza de errores para ganar la medalla |
 
 **Duración:** 15 horas (5 h de teoría y 10 h de prácticas).

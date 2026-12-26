@@ -517,6 +517,8 @@ kustomize/
 
 > Los enlaces de vídeo abren una búsqueda en YouTube con el autor recomendado: elige el resultado más reciente y claro. Prioriza siempre vídeos de los últimos años, porque las herramientas cambian.
 
+> [!TIP]
+> **Ponte a prueba.** ¿Has terminado la unidad? Intenta ganar la medalla en el [juego](/ud03-kubernetes/ud03-juego/): quiz, parejas y caza de errores.
 
 ## Referencias
 

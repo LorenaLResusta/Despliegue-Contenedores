@@ -13,5 +13,6 @@ Con Compose gestionas contenedores **en una máquina**. ¿Y si esa máquina se a
 |---|---|
 | [Teoría](/ud03-kubernetes/ud03-teoria/) | Por qué orquestar, arquitectura (plano de control y nodos), instalación (kind, Minikube, kubeadm, gestionados), modelo declarativo y YAML, Pods, ReplicaSets, Deployments, StatefulSets, DaemonSets, Jobs, ConfigMaps y Secrets, sondas, recursos, actualizaciones, escalado, Helm y Kustomize (11 h) |
 | [Prácticas](/ud03-kubernetes/ud03-practicas/) | Diez prácticas: kind, Pods, Deployments, *rolling update*, configuración, cargas con estado y por lotes, kubeadm, HPA, Helm/Kustomize y MiTienda en Kubernetes (24 h) |
+| [Juego](/ud03-kubernetes/ud03-juego/) | Quiz, parejas y caza de errores para ganar la medalla |
 
 **Duración:** 35 horas (11 h de teoría y 24 h de prácticas). **Hito H3:** MiTienda en Kubernetes.

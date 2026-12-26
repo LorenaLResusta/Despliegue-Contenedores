@@ -1,0 +1,58 @@
+quiz:
+- q: "¿Qué significa que Kubernetes sea declarativo?"
+  o: ["Dices cómo debe quedar y él trabaja para mantenerlo", "Escribes cada paso", "Lo haces a mano", "Se ejecuta una vez"]
+  e: "Si algo se desvía, los controladores lo corrigen."
+  ref: "4-el-modelo-declarativo-objetos-y-yaml"
+- q: "¿Qué ejecuta los contenedores en cada nodo?"
+  o: ["El kubelet, con el motor de contenedores", "etcd", "El scheduler", "kubectl"]
+  e: "El scheduler solo decide en qué nodo va cada Pod."
+  ref: "2-arquitectura-de-un-clúster"
+- q: "¿Qué controlador usas para tener un agente de registros en cada nodo?"
+  o: ["DaemonSet", "Deployment", "Job", "StatefulSet"]
+  e: "Si añades un nodo, el agente aparece solo."
+  ref: "6-controladores-de-cargas-de-trabajo"
+- q: "Una tarea debe ejecutarse cada noche a las 3:00. ¿Qué usas?"
+  o: ["CronJob", "DaemonSet", "Service", "ConfigMap"]
+  e: "Crea un Job según el horario."
+  ref: "6-controladores-de-cargas-de-trabajo"
+- q: "¿Qué diferencia hay entre `requests` y `limits`?"
+  o: ["`requests` reserva y `limits` pone el tope", "Son iguales", "`limits` reserva", "`requests` es opcional en CPU solamente"]
+  e: "El scheduler usa `requests` para elegir el nodo."
+  ref: "8-salud-y-recursos"
+- q: "La versión nueva falla. ¿Qué orden vuelve a la anterior?"
+  o: ["`kubectl rollout undo deployment/web`", "`kubectl delete all`", "`kubectl get back`", "`kubectl stop web`"]
+  e: "Kubernetes guarda los ReplicaSet anteriores."
+  ref: "9-actualizaciones-y-vuelta-atrás"
+- q: "¿Qué contiene `values.yaml` en Helm?"
+  o: ["Los valores que rellenan las plantillas", "Los secretos cifrados", "El código", "Los registros"]
+  e: "Un mismo chart sirve para prueba y producción con valores distintos."
+  ref: "11-empaquetado-helm-y-kustomize"
+parejas:
+- ["Pod", "Unidad mínima que se despliega"]
+- ["ReplicaSet", "Mantiene el número de copias"]
+- ["ConfigMap", "Configuración no secreta"]
+- ["livenessProbe", "Si falla, reinicia el contenedor"]
+- ["readinessProbe", "Si falla, no recibe tráfico"]
+- ["HPA", "Ajusta las réplicas a la carga"]
+caza:
+  titulo: "Este Deployment tiene tres errores"
+  lineas:
+  - ["apiVersion: v1", "Los Deployment están en apps/v1."]
+  - ["kind: Deployment"]
+  - ["metadata:"]
+  - ["  name: api"]
+  - ["spec:"]
+  - ["  replicas: 3"]
+  - ["  selector:"]
+  - ["    matchLabels: { app: api }"]
+  - ["  template:"]
+  - ["    metadata:"]
+  - ["      labels: { app: backend }", "La etiqueta tiene que coincidir con el selector: app: api."]
+  - ["    spec:"]
+  - ["      containers:"]
+  - ["        - name: api"]
+  - ["          image: registro.example/api:1.4.0"]
+  - ["          ports: [{ containerPort: 8000 }]"]
+  - ["          resources:"]
+  - ["            requests: { memory: 256Mi, cpu: 100m }"]
+  - ["            limits: { memory: 128Mi }", "El límite no puede ser menor que lo reservado. Kubernetes lo rechaza."]

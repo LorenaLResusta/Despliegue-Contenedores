@@ -13,5 +13,6 @@ Ya sabes qué es un contenedor; ahora toca **trabajar con ellos como un profesio
 |---|---|
 | [Teoría](/ud02-motores-contenedores/ud02-teoria/) | Motores y su arquitectura, instalación, modo *rootless*, ciclo de vida, imágenes y etiquetas, Dockerfile, *multi-stage*, BuildKit, registros, Docker Compose, configuración y secretos (8 h) |
 | [Prácticas](/ud02-motores-contenedores/ud02-practicas/) | Nueve prácticas: instalación, ciclo de vida, Podman, Dockerfile, *multi-stage*, registro privado, Compose, MiTienda y depuración (17 h) |
+| [Juego](/ud02-motores-contenedores/ud02-juego/) | Quiz, parejas y caza de errores para ganar la medalla |
 
 **Duración:** 25 horas (8 h de teoría y 17 h de prácticas). **Hito H2:** MiTienda con Docker Compose.
