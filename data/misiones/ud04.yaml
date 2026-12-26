@@ -1,0 +1,57 @@
+quiz:
+- q: "¿Qué problema resuelve un Service?"
+  o: ["Da una dirección estable a Pods que cambian de IP", "Guarda datos", "Cifra el tráfico", "Construye imágenes"]
+  e: "Los Pods nacen y mueren. El Service sigue ahí."
+  ref: "3-services"
+- q: "Dentro del clúster, ¿qué tipo de Service basta?"
+  o: ["ClusterIP", "NodePort", "LoadBalancer", "ExternalName"]
+  e: "Es el tipo por defecto."
+  ref: "3-services"
+- q: "¿Qué hace un Ingress?"
+  o: ["Reparte peticiones HTTP según el dominio y la ruta", "Guarda ficheros", "Crea nodos", "Escala Pods"]
+  e: "Necesita un controlador instalado que lo haga funcionar."
+  ref: "4-entrada-http-ingress-y-gateway-api"
+- q: "En Docker, ¿qué diferencia hay entre un volumen y un montaje de carpeta?"
+  o: ["El volumen lo gestiona Docker y el montaje usa una ruta tuya", "Ninguna", "El volumen se borra siempre", "El montaje es más seguro"]
+  e: "Para bases de datos, mejor volumen. Para desarrollar, montaje."
+  ref: "5-almacenamiento-en-docker"
+- q: "¿Qué pide un PersistentVolumeClaim?"
+  o: ["Almacenamiento con un tamaño y un modo de acceso", "Memoria RAM", "Una IP", "Un certificado"]
+  e: "El clúster busca o crea un volumen que encaje."
+  ref: "6-almacenamiento-en-kubernetes"
+- q: "Un Service no tiene Endpoints. ¿Qué miras primero?"
+  o: ["Que su selector coincida con las etiquetas de los Pods", "La factura", "El color del panel", "La versión de Helm"]
+  e: "También que los Pods estén listos."
+  ref: "3-services"
+- q: "¿Pueden hablar entre sí dos Pods de nodos distintos sin configurar nada más?"
+  o: ["Sí, el modelo de red de Kubernetes lo garantiza", "No, nunca", "Solo con NodePort", "Solo si son del mismo Deployment"]
+  e: "Para limitarlo se usan políticas de red."
+  ref: "2-el-modelo-de-red-de-kubernetes"
+parejas:
+- ["ClusterIP", "Solo dentro del clúster"]
+- ["NodePort", "Un puerto en cada nodo"]
+- ["LoadBalancer", "Una IP externa"]
+- ["ReadWriteOnce", "Escritura desde un solo nodo"]
+- ["ReadWriteMany", "Escritura desde varios nodos"]
+- ["StorageClass", "Cómo se crean los volúmenes"]
+caza:
+  titulo: "Este Service y su volumen tienen tres errores"
+  lineas:
+  - ["apiVersion: v1"]
+  - ["kind: Service"]
+  - ["metadata: { name: api }"]
+  - ["spec:"]
+  - ["  type: NodePort"]
+  - ["  selector: { app: api }"]
+  - ["  ports:"]
+  - ["    - port: 80"]
+  - ["      targetPort: 80   # la API escucha en el 8000", "targetPort es el puerto del contenedor: 8000."]
+  - ["      nodePort: 8080", "Los NodePort van, por defecto, del 30000 al 32767."]
+  - ["---"]
+  - ["apiVersion: v1"]
+  - ["kind: PersistentVolumeClaim"]
+  - ["metadata: { name: datos-db }"]
+  - ["spec:"]
+  - ["  accessModes: [ReadWriteOnce]"]
+  - ["  resources:"]
+  - ["    requests: { storage: 5GB de disco }", "La cantidad se escribe 5Gi."]

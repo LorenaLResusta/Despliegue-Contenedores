@@ -386,6 +386,8 @@ En el laboratorio se usa **Fluent Bit + Loki + Grafana**, porque la pila EFK nec
 
 > Los enlaces de vídeo abren una búsqueda en YouTube con el autor recomendado: elige el resultado más reciente y claro. Prioriza siempre vídeos de los últimos años, porque las herramientas cambian.
 
+> [!TIP]
+> **Ponte a prueba.** ¿Has terminado la unidad? Intenta ganar la medalla en el [juego](/ud05-seguridad-monitorizacion/ud05-juego/): quiz, parejas y caza de errores.
 
 ## Referencias
 

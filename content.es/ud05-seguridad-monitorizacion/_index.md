@@ -13,5 +13,6 @@ Una plataforma que funciona no es una plataforma lista para producción. Falta q
 |---|---|
 | [Teoría](/ud05-seguridad-monitorizacion/ud05-teoria/) | Modelo de amenazas (las 4C), cadena de suministro, endurecimiento de contenedores, escaneo y SBOM, RBAC y cuentas de servicio, Pod Security Standards, cuotas, NetworkPolicies, secretos, observabilidad (Prometheus, Grafana, Alertmanager, EFK/ELK y Loki) y alta disponibilidad (7 h) |
 | [Prácticas](/ud05-seguridad-monitorizacion/ud05-practicas/) | Siete prácticas guiadas (endurecimiento, Trivy, RBAC, PSS y cuotas, NetworkPolicies, Prometheus/Grafana, registros centralizados) y la **práctica final** (18 h) |
+| [Juego](/ud05-seguridad-monitorizacion/ud05-juego/) | Quiz, parejas y caza de errores para ganar la medalla |
 
 **Duración:** 25 horas (7 h de teoría y 18 h de prácticas). **Hito H5:** práctica final.

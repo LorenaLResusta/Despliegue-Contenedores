@@ -1,0 +1,48 @@
+quiz:
+- q: "¿Qué diferencia hay entre `docker stop` y `docker kill`?"
+  o: ["`stop` pide que termine con calma y `kill` lo corta", "Ninguna", "`stop` borra el contenedor", "`kill` borra la imagen"]
+  e: "`stop` envía SIGTERM y espera unos segundos."
+  ref: "3-ciclo-de-vida-de-un-contenedor"
+- q: "¿Qué hace `docker run --rm`?"
+  o: ["Borra el contenedor al terminar", "Borra la imagen", "Borra los volúmenes con nombre", "Reinicia siempre"]
+  e: "Ideal para pruebas rápidas."
+  ref: "3-ciclo-de-vida-de-un-contenedor"
+- q: "¿Para qué sirve `.dockerignore`?"
+  o: ["Para no enviar ficheros innecesarios al construir", "Para ocultar contenedores", "Para ignorar errores", "Para cifrar"]
+  e: "Deja fuera `.git`, `.env` y dependencias locales."
+  ref: "5-construir-imágenes-dockerfile"
+- q: "¿Qué diferencia `CMD` de `ENTRYPOINT`?"
+  o: ["`CMD` se sustituye fácilmente al ejecutar y `ENTRYPOINT` es el programa fijo", "Son lo mismo", "`CMD` se ejecuta al construir", "`ENTRYPOINT` copia ficheros"]
+  e: "Juntos: `ENTRYPOINT` pone el programa y `CMD`, los argumentos."
+  ref: "5-construir-imágenes-dockerfile"
+- q: "En Compose, ¿cómo llama la web a la base de datos?"
+  o: ["Por el nombre del servicio", "Por la IP del portátil", "Por `localhost`", "No puede"]
+  e: "`localhost` dentro del contenedor es el propio contenedor."
+  ref: "6-docker-compose"
+- q: "¿Qué hace `docker compose down -v`?"
+  o: ["Quita los contenedores y también los volúmenes", "Solo los para", "Muestra la versión", "Actualiza"]
+  e: "Cuidado: con `-v` se pierden los datos."
+  ref: "6-docker-compose"
+- q: "¿Dónde pones la contraseña de la base de datos?"
+  o: ["En un secreto montado como fichero", "En el Dockerfile", "En el nombre de la imagen", "En el README"]
+  e: "Lo que va en la imagen se puede leer con `docker history`."
+  ref: "7-configuración-y-secretos"
+parejas:
+- ["`docker logs`", "Lo que ha escrito el contenedor"]
+- ["`docker exec`", "Ejecuta algo en un contenedor en marcha"]
+- ["`docker inspect`", "Todos los detalles en JSON"]
+- ["`EXPOSE`", "Documenta el puerto"]
+- ["`-p 8080:80`", "Publica el puerto 80 en el 8080"]
+- ["`HEALTHCHECK`", "Comprueba si el servicio responde"]
+caza:
+  titulo: "Este Dockerfile tiene tres errores"
+  lineas:
+  - ["FROM python:latest", "Mañana puede ser otra versión. Se fija una concreta, por ejemplo python:3.13-slim."]
+  - ["WORKDIR /app"]
+  - ["COPY . ."]
+  - ["RUN pip install -r requirements.txt", "Cualquier cambio en el código reinstala todo. Se copia antes requirements.txt y se instala."]
+  - ["ENV FLASK_APP=app.py"]
+  - ["ENV DB_PASSWORD=mitienda", "Queda grabada en la imagen. Se pasa como secreto al ejecutar."]
+  - ["EXPOSE 8000"]
+  - ["USER 1000"]
+  - ["CMD [\"gunicorn\", \"-b\", \"0.0.0.0:8000\", \"app:app\"]"]

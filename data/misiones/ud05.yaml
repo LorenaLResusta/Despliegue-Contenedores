@@ -1,0 +1,55 @@
+quiz:
+- q: "¿Cuáles son las 4C?"
+  o: ["Cloud, clúster, contenedor y código", "Copia, cifrado, clave y control", "Cable, CPU, caché y chip", "Compilar, crear, copiar y cerrar"]
+  e: "Cada capa protege a la de dentro."
+  ref: "1-modelo-de-amenazas-las-4c"
+- q: "¿Qué ventaja tiene una imagen mínima, como distroless?"
+  o: ["Menos programas, menos vulnerabilidades", "Más herramientas para depurar", "Mejor pantalla", "Más memoria"]
+  e: "Ni siquiera trae shell. Para depurar se usa `kubectl debug`."
+  ref: "2-cadena-de-suministro-de-imágenes"
+- q: "¿Qué consigue `readOnlyRootFilesystem: true`?"
+  o: ["Que nadie pueda escribir en el sistema de ficheros del contenedor", "Que no se lea nada", "Que se cifre", "Que vaya más rápido"]
+  e: "Lo que necesite escribir va en un volumen aparte."
+  ref: "3-endurecimiento-de-contenedores"
+- q: "¿Qué diferencia un Role de un ClusterRole?"
+  o: ["El Role vale en un espacio de nombres y el ClusterRole, en todo el clúster", "Ninguna", "El Role es para personas", "El ClusterRole es solo lectura"]
+  e: "Empieza siempre por el Role."
+  ref: "4-control-de-acceso-autenticación-y-rbac"
+- q: "¿Qué evita una ResourceQuota?"
+  o: ["Que un equipo gaste todos los recursos del clúster", "Que se borren Pods", "Que se creen usuarios", "Que caduque el certificado"]
+  e: "Limita lo que suma todo un espacio de nombres."
+  ref: "5-políticas-de-admisión-y-cuotas"
+- q: "¿Qué hacen las políticas de red?"
+  o: ["Dicen qué Pods pueden hablar con cuáles", "Aumentan la velocidad", "Asignan IP", "Cifran discos"]
+  e: "Necesitan un plugin de red que las aplique."
+  ref: "6-políticas-de-red"
+- q: "¿Qué tres tipos de datos forman la observabilidad?"
+  o: ["Métricas, registros y trazas", "Fotos, vídeos y texto", "CPU, disco y red", "Usuarios, grupos y roles"]
+  e: "La métrica avisa, la traza localiza y el registro explica."
+  ref: "8-observabilidad"
+parejas:
+- ["Trivy", "Busca vulnerabilidades en imágenes"]
+- ["ServiceAccount", "Identidad de un Pod"]
+- ["External Secrets", "Trae secretos de un gestor externo"]
+- ["PodDisruptionBudget", "Mínimo de Pods durante un mantenimiento"]
+- ["Prometheus", "Recoge métricas"]
+- ["Grafana", "Dibuja paneles"]
+caza:
+  titulo: "Este Pod se puede endurecer: busca tres errores"
+  lineas:
+  - ["apiVersion: v1"]
+  - ["kind: Pod"]
+  - ["metadata: { name: api, namespace: mitienda }"]
+  - ["spec:"]
+  - ["  automountServiceAccountToken: false"]
+  - ["  containers:"]
+  - ["    - name: api"]
+  - ["      image: registro.example/api:1.4.0"]
+  - ["      securityContext:"]
+  - ["        runAsUser: 0", "Es root. Se usa runAsNonRoot: true y un usuario normal."]
+  - ["        allowPrivilegeEscalation: false"]
+  - ["        privileged: true", "Da acceso casi total al nodo. Se quita."]
+  - ["        capabilities: { drop: [\"ALL\"] }"]
+  - ["      env:"]
+  - ["        - name: DB_PASSWORD"]
+  - ["          value: \"mitienda2026\"", "El secreto queda a la vista. Se usa secretKeyRef."]

@@ -1,0 +1,47 @@
+quiz:
+- q: "¿Por qué arranca más rápido un contenedor que una máquina virtual?"
+  o: ["No arranca un sistema operativo completo: es un proceso", "Usa un disco mejor", "Está en la nube", "No usa memoria"]
+  e: "Comparte el núcleo del anfitrión."
+  ref: "3-un-contenedor-es-un-proceso"
+- q: "«En mi máquina funciona» suele significar que…"
+  o: ["…el otro equipo tiene otras versiones o configuración", "…el código es perfecto", "…falta un monitor", "…el servidor es viejo"]
+  e: "La imagen lleva la aplicación con todo lo que necesita."
+  ref: "1-el-problema-en-mi-máquina-funciona"
+- q: "¿Qué limita un cgroup?"
+  o: ["CPU, memoria y otros recursos", "Lo que el proceso ve", "Los puertos abiertos", "El idioma"]
+  e: "Lo que el proceso ve lo decide el namespace."
+  ref: "5-cgroups-lo-que-el-proceso-puede-usar"
+- q: "¿Qué hipervisor se instala directamente sobre el hardware?"
+  o: ["El de tipo 1", "El de tipo 2", "Docker", "El navegador"]
+  e: "VirtualBox es de tipo 2: necesita un sistema operativo debajo."
+  ref: "2-tipos-de-virtualización"
+- q: "¿Qué hace seccomp?"
+  o: ["Filtra qué llamadas al núcleo puede hacer el proceso", "Cifra el disco", "Copia la imagen", "Reparte la carga"]
+  e: "Menos llamadas permitidas, menos formas de escapar."
+  ref: "6-privilegios-capacidades-seccomp-y-lsm"
+- q: "Diez contenedores usan la misma imagen de 200 MB. ¿Cuánto ocupa la imagen en disco?"
+  o: ["200 MB: las capas se comparten", "2.000 MB", "20 MB", "Nada"]
+  e: "Cada contenedor solo añade su capa de escritura."
+  ref: "7-sistemas-de-archivos-en-capas"
+- q: "¿Cuándo es mejor una máquina virtual?"
+  o: ["Cuando necesitas otro núcleo o un aislamiento más fuerte", "Siempre", "Cuando hay prisa", "Para una web pequeña"]
+  e: "Por ejemplo, para otro sistema operativo."
+  ref: "9-ventajas-inconvenientes-y-casos-de-uso"
+parejas:
+- ["Imagen", "Plantilla de solo lectura"]
+- ["Contenedor", "Imagen en ejecución"]
+- ["OCI", "Estándares de imágenes y ejecución"]
+- ["runc", "Crea el contenedor de verdad"]
+- ["containerd", "Gestiona imágenes y ciclo de vida"]
+- ["Copy-on-write", "Copia un fichero solo al modificarlo"]
+caza:
+  titulo: "Apuntes de un compañero con tres errores"
+  lineas:
+  - ["1. Un contenedor es un proceso aislado."]
+  - ["2. Los namespaces deciden qué ve ese proceso."]
+  - ["3. Cada contenedor lleva su propio núcleo de Linux.", "Comparte el núcleo del anfitrión. El núcleo propio lo tiene la máquina virtual."]
+  - ["4. Los cgroups deciden cuánto puede gastar."]
+  - ["5. Root dentro del contenedor es siempre inofensivo.", "Si escapa, puede ser root también fuera. Se usa un usuario sin privilegios."]
+  - ["6. La imagen está formada por capas de solo lectura."]
+  - ["7. Lo que se escribe en el contenedor queda guardado en la imagen.", "Queda en la capa de escritura y se pierde al borrarlo. Los datos van en volúmenes."]
+  - ["8. Podman ejecuta las mismas imágenes que Docker."]
