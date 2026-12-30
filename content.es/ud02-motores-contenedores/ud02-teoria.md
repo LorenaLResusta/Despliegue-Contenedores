@@ -287,6 +287,8 @@ docker pull registro.local:5000/mitienda/api:1.0.0
 
 Usa siempre la **forma exec** (`["prog","arg"]`). La forma *shell* (`CMD prog arg`) lanza `/bin/sh -c`, que se convierte en PID 1 y **no reenvía `SIGTERM`**: el contenedor tarda 10 s en pararse y acaba con `SIGKILL`.
 
+{{< ilustra id="ud04-cmd-entrypoint" alt="CMD es la orden por defecto: si se escribe otra al arrancar, la sustituye. ENTRYPOINT es fijo: lo que se escribe al arrancar se añade detrás como argumento." pie="Al escribir algo tras el nombre de la imagen, CMD se cambia y ENTRYPOINT se queda." >}}
+
 ### 5.3 La caché de construcción
 
 Cada instrucción genera una capa que se guarda en caché. Si una instrucción y sus entradas no cambian, se reutiliza; **en cuanto una cambia, se reconstruyen ella y todas las siguientes**. Por eso el orden importa:
@@ -301,6 +303,8 @@ COPY requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt
 COPY . .
 ```
+
+{{< ilustra id="ud04-cache" alt="Dos órdenes para el mismo Dockerfile. Si se copia todo el código antes de instalar dependencias, cambiar una línea obliga a instalarlas otra vez. Si primero se copia la lista de dependencias y se instala, al cambiar el código solo se rehace la última capa." pie="Se rehace desde la primera capa que cambia: lo que cambia mucho, al final." >}}
 
 ### 5.4 Buenas prácticas
 

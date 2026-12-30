@@ -63,6 +63,8 @@ flowchart TB
 
 Un contenedor puede estar en **varias redes** a la vez: así separas el frontal de los datos (como en MiTienda, con `frontal` y `datos`). Una red con `--internal` no tiene salida a Internet.
 
+{{< ilustra id="ud06-dns" alt="En la red por defecto los contenedores solo se encuentran por IP, y la IP cambia al recrearlos. En una red propia se encuentran por su nombre: web llama a db." pie="En una red propia se llama por el nombre, que no cambia." >}}
+
 ### 1.3 Publicar puertos
 
 `-p 8080:80` crea una regla DNAT en el anfitrión: lo que llega al 8080 se reenvía al 80 del contenedor. `-p 127.0.0.1:8080:80` publica solo en local.
@@ -151,6 +153,8 @@ spec:
 
 Cada tipo **incluye** al anterior: un `LoadBalancer` también tiene `NodePort` y `ClusterIP`.
 
+{{< ilustra id="ud04-tipos-service" alt="Tres tipos de Service. ClusterIP solo se ve dentro del clúster. NodePort abre un puerto alto en cada nodo. LoadBalancer da una dirección externa propia, normalmente en la nube." pie="De dentro hacia fuera: cada tipo llega más lejos." >}}
+
 ### 3.2 DNS del clúster
 
 CoreDNS crea registros para cada Service:
@@ -200,6 +204,8 @@ El objeto Ingress solo **describe** las reglas; hace falta un **controlador** qu
 
 > [!WARNING]
 > **El controlador comunitario *Ingress NGINX* se retiró en marzo de 2026**: ya no recibe actualizaciones ni parches de seguridad, y el proyecto Kubernetes recomienda migrar. La API Ingress sigue existiendo pero está **congelada** (no evoluciona); para instalaciones nuevas se recomienda **Gateway API**. Encontrarás Ingress en muchos clústeres existentes, por eso lo estudiamos, pero en el curso usamos **Traefik** como controlador y Gateway API como forma principal.
+
+{{< ilustra id="ud07-rutas" alt="Un solo punto de entrada. Las peticiones que empiezan por /api van al servicio api y el resto al servicio web. También se puede repartir por nombre: socis y admin." pie="El Ingress lee la dirección y decide a qué servicio va." >}}
 
 ### 4.2 Gateway API
 
@@ -262,6 +268,8 @@ docker run --rm -v datos-db:/origen:ro -v "$PWD":/copia alpine:3.22 \
 
 > [!CAUTION]
 > Copiar los ficheros de una base de datos **en marcha** puede dar una copia inconsistente. Para bases de datos usa su herramienta (`pg_dump`, `mariadb-dump`) o para el servicio antes de copiar el volumen.
+
+{{< ilustra id="ud05-tres-formas" alt="Un contenedor puede guardar datos en tres sitios: un volumen, en una zona que gestiona Docker; una carpeta de tu equipo; o tmpfs, en la memoria, que desaparece al parar." pie="Lo que cambia es dónde quedan los datos cuando el contenedor se va." >}}
 
 ---
 
