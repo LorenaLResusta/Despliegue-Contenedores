@@ -769,6 +769,8 @@ Crea una `VolumeSnapshotClass` para el CSI de NFS, haz una instantánea del PVC 
 
 {{< practica num="4.7" tipo="Proyecto" duracion="1,5 h" nivel="3" ra="RA5: c, d, g, h" entorno="Clúster kubeadm · registro privado · MetalLB · Traefik · NFS" entrega="mitienda/k8s/ actualizado + docs/04-red-almacenamiento.md · Hito H4" >}}
 
+{{< ilustra id="ud04-p-mitienda" alt="El recorrido que hay que montar: el navegador pide mitienda.local, el Gateway lo recibe, lo pasa al servicio web y este a la base de datos, que guarda en un volumen. Si se pierde un nodo, los datos siguen en el volumen." pie="Lo que vas a montar. La prueba final es apagar un nodo y que los datos sigan." >}}
+
 #### Objetivo
 
 Llevar MiTienda al clúster kubeadm usando las imágenes del registro privado, publicarla en `http://mitienda.local` y `https://mitienda.local` con Gateway API y demostrar que sus datos sobreviven a la pérdida de un nodo.

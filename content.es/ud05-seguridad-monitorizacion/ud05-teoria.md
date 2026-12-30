@@ -102,6 +102,8 @@ flowchart LR
 
 **Docker Bench for Security** comprueba un anfitrión Docker contra la guía **CIS Docker Benchmark**; **kube-bench** hace lo mismo con el **CIS Kubernetes Benchmark**.
 
+{{< ilustra id="ud05-endurecer" alt="Un contenedor sin endurecer corre como root, puede escribir en todo su sistema de ficheros y tiene capacidades de sobra. Endurecido, corre con un usuario normal, en solo lectura y sin capacidades." pie="Si alguien entra, que se encuentre con lo mínimo." >}}
+
 ---
 
 ## 4. Control de acceso: autenticación y RBAC
@@ -120,6 +122,8 @@ Kubernetes **no tiene objetos de usuario**. Un usuario humano se identifica con 
 | **ClusterRole** | Todo el clúster | Igual, o recursos sin espacio de nombres (nodos, PV) |
 | **RoleBinding** | Un espacio de nombres | Asigna un Role (o ClusterRole) a usuarios, grupos o ServiceAccounts |
 | **ClusterRoleBinding** | Todo el clúster | Asigna un ClusterRole en todos los espacios |
+
+{{< ilustra id="ud05-rbac" alt="RBAC une tres cosas. Quién: la persona o cuenta. Qué puede hacer: el Role, por ejemplo ver pods. Y el RoleBinding, que une a los dos. Sin la unión no hay permiso." pie="El Role dice qué se puede; el RoleBinding dice quién." >}}
 
 ```yaml
 apiVersion: rbac.authorization.k8s.io/v1
@@ -210,6 +214,8 @@ Recuerda que **las aplica el CNI** (Calico, Cilium); en el curso, el clúster ku
 | Intermedio | **Cifrado en reposo** de etcd (`EncryptionConfiguration`); montar como fichero (no variable) |
 | Avanzado | Gestor externo: **HashiCorp Vault/OpenBao**, *External Secrets Operator* (AWS Secrets Manager, Azure Key Vault…), **Sealed Secrets** (cifrados que sí se pueden subir a Git) |
 | Prevención | Escaneo de secretos en el código y en las imágenes (Trivy, gitleaks) |
+
+{{< ilustra id="ud05-secret" alt="La contraseña sol123 aparece en el Secret como c29sMTIz. Parece cifrada, pero es solo base64: cualquiera la convierte de vuelta con una orden y sin clave." pie="base64 no necesita clave: se deshace con una orden." >}}
 
 ---
 

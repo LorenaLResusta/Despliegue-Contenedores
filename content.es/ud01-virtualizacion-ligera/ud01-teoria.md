@@ -70,6 +70,8 @@ flowchart TB
 - **Virtualización completa**: el invitado no sabe que está virtualizado. Hoy se apoya en las extensiones de la CPU (Intel VT-x, AMD-V).
 - **Paravirtualización**: el invitado sabe que está virtualizado y usa controladores especiales para disco y red (VirtIO), mucho más rápidos que emular hardware real.
 
+{{< ilustra id="hipervisores" alt="Hipervisor de tipo 1: va directamente sobre el hardware y encima están las máquinas virtuales. Tipo 2: se instala como un programa más dentro de un sistema operativo." pie="La diferencia es si hay o no un sistema operativo debajo." >}}
+
 ### 2.2 Virtualización a nivel de sistema operativo
 
 Un único núcleo ejecuta varios **espacios de usuario aislados**. La idea es antigua:
@@ -96,6 +98,8 @@ Un único núcleo ejecuta varios **espacios de usuario aislados**. La idea es an
 | SO invitado | Cualquiera (Linux, Windows, BSD) | Mismo núcleo que el anfitrión |
 | Estado | Normalmente con estado y larga vida | Pensados efímeros e inmutables |
 | Gestión | Parchear cada SO invitado | Reconstruir la imagen y sustituir el contenedor |
+
+{{< ilustra id="contenedor-vm" alt="Tres máquinas virtuales llevan cada una su sistema operativo completo sobre un hipervisor. Tres contenedores comparten el núcleo del sistema anfitrión y solo llevan la aplicación y sus bibliotecas." pie="En naranja, lo que se repite: un sistema entero por máquina virtual." >}}
 
 > [!TIP]
 > En la práctica **se combinan**: en la nube los nodos de un clúster Kubernetes son máquinas virtuales y, dentro de ellas, se ejecutan los contenedores. La VM aporta el aislamiento fuerte entre clientes y el contenedor aporta la agilidad de despliegue.
@@ -168,6 +172,8 @@ lrwxrwxrwx 1 alumno alumno 0 pid -> 'pid:[4026531836]'
 
 Dos procesos están en el mismo namespace si el número entre corchetes coincide.
 
+{{< ilustra id="ud01-namespaces" alt="El mismo proceso visto desde dos sitios. Dentro del contenedor cree que es el número 1, que está solo y que el equipo se llama web. Desde el anfitrión es el proceso 4821, uno más entre cientos." pie="Un namespace no crea nada nuevo: cambia lo que el proceso ve." >}}
+
 ### 4.1 Herramientas
 
 | Herramienta | Para qué |
@@ -232,6 +238,8 @@ Docker traduce sus opciones a estos ficheros:
 
 > [!WARNING]
 > **Un límite de memoria no es una reserva.** `memory.max` impide que el contenedor use más, pero no garantiza que la memoria esté libre. Por eso Kubernetes distingue **requests** (lo que se reserva al planificar) y **limits** (el máximo). Lo verás en la UD03.
+
+{{< ilustra id="ud01-cgroups" alt="Un servidor con 8 gigas de memoria. Con cgroups se da un máximo a cada contenedor: la web 1 giga, la base de datos 4 y los informes 2. Si uno se vuelve loco, no deja a los demás sin memoria." pie="Cada contenedor tiene su tope: el fallo de uno no arrastra al resto." >}}
 
 ---
 

@@ -298,6 +298,8 @@ Diferencias con un Deployment:
 - Un **volumen propio por réplica** con `volumeClaimTemplates`, que **no se borra** al borrar el Pod.
 - Creación y borrado en orden (0, 1, 2…).
 
+{{< ilustra id="ud06-statefulset" alt="En un Deployment los pods tienen nombres al azar y son intercambiables. En un StatefulSet tienen nombre fijo, db-0, db-1, y cada uno conserva su propio volumen al recrearse." pie="Cada pod con su nombre y su disco, siempre los mismos." >}}
+
 > [!NOTE]
 > Un StatefulSet da identidad y almacenamiento estables, **no replica los datos**. Una base de datos con 3 réplicas necesita además su propia replicación (o un **operador** como CloudNativePG, que la automatiza).
 
@@ -338,6 +340,8 @@ Si cambias un ConfigMap, los ficheros montados como volumen se actualizan solos 
 
 Tipos: `httpGet`, `tcpSocket`, `exec` y `grpc`.
 
+{{< ilustra id="ud03-sondas" alt="Tres preguntas a un pod. startup: ¿has terminado de arrancar? Si no, se espera. readiness: ¿puedes atender? Si no, se le quita el tráfico. liveness: ¿sigues vivo? Si no, se reinicia." pie="Lo importante es qué pasa cuando la respuesta es no." >}}
+
 > [!TIP]
 > La sonda de **liveness** debe comprobar solo el propio proceso, **no sus dependencias**. Si comprueba la base de datos y esta cae, Kubernetes reiniciará todas las réplicas de la API a la vez y empeorará el problema. Las dependencias van en la **readiness**. En MiTienda, `/api/info` (liveness) no toca la base de datos y `/api/salud` (readiness) sí.
 
@@ -355,6 +359,8 @@ resources:
 - **Clases de QoS**: *Guaranteed* (requests = limits), *Burstable* (requests < limits), *BestEffort* (nada). Cuando falta memoria en el nodo, se desalojan primero los *BestEffort*.
 - Sin *requests*, el scheduler no sabe cuánto ocupa el Pod y puede sobrecargar nodos. Sin *requests* de CPU, **el HPA no puede calcular el porcentaje de uso**.
 
+{{< ilustra id="ud08-recursos" alt="La petición de memoria, 128 megas, es lo que se reserva. El límite, 256, es lo máximo. Entre los dos el pod puede crecer si el nodo tiene sitio. Si pasa del límite de memoria, se mata y se reinicia. Con la CPU solo se frena." pie="Petición: lo que te guardan. Límite: hasta dónde te dejan." >}}
+
 ### 8.3 Ubicación de los Pods
 
 | Mecanismo | Uso |
@@ -369,6 +375,8 @@ resources:
 ## 9. Actualizaciones y vuelta atrás
 
 {{< relacion "mantenimiento" "ud04-backup-actualizaciones/ud04-teoria/#8-actualizar-sin-perder-datos|UD04 · Actualizar sin perder datos" >}}
+
+{{< ilustra id="ud03-rolling" alt="Actualización progresiva con tres réplicas. Se crea un pod nuevo, cuando está listo se quita uno viejo, y así hasta cambiar los tres. En todo momento hay al menos tres atendiendo." pie="Siempre hay tres pods atendiendo: nadie nota el cambio." >}}
 
 | Estrategia | Cómo | Corte | Nativa |
 |---|---|:-:|:-:|
@@ -407,6 +415,8 @@ kubectl rollout pause|resume deployment/api
 El HPA consulta cada 15 s el uso medio y calcula: `réplicas deseadas = ⌈réplicas actuales × uso actual / uso objetivo⌉`. Con 3 réplicas al 90 % y objetivo del 60 %: ⌈3 × 90/60⌉ = 5 réplicas. Para bajar espera una **ventana de estabilización** (5 min por defecto) y así evita oscilaciones.
 
 Un **PodDisruptionBudget** (PDB) garantiza un mínimo de réplicas durante las interrupciones voluntarias (vaciar un nodo para mantenimiento con `kubectl drain`).
+
+{{< ilustra id="ud03-hpa" alt="El escalado automático mira el uso medio de CPU. El objetivo es el 50 por ciento. Con dos pods al 90 hacen falta cuatro: 2 por 90 entre 50 da 3,6, que se redondea hacia arriba." pie="2 × 90 ÷ 50 = 3,6, y se redondea a 4." >}}
 
 ---
 
